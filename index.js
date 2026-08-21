@@ -16,6 +16,7 @@ function createBot() {
 
   bot.on('spawn', () => {
     console.log('Bot successfully server me join ho gaya hai!');
+    bot.setControlState('sneak', true); 
   });
 
   bot.on('end', () => {
