@@ -1,28 +1,31 @@
 const mineflayer = require('mineflayer');
 const express = require('express');
 
-// Render server ko active rakhne ke liye chota web server
+// Web server for 24/7 uptime
 const app = express();
 app.get('/', (req, res) => res.send('Bot is Alive!'));
 app.listen(process.env.PORT || 3000);
 
 function createBot() {
   const bot = mineflayer.createBot({
-    host: '5.83.132.171', // Yahan apna Minecraft IP dalo
-    port: 26068,            // Port dalo (agar default 25565 hai toh wahi rehne do)
-    username: 'AFK' // Bot ka in-game naam
-    version: '1.21.11' // Apne server ka version yahan likho
+    host: '5.83.132.171',
+    port: 26068,
+    username: 'AFK',
+    version: '1.20.1'
   });
 
-  bot.on('spawn', () => console.log('Bot server me join ho gaya!'));
+  bot.on('spawn', () => {
+    console.log('Bot successfully server me join ho gaya hai!');
+  });
 
-  // Auto Reconnect Logic
   bot.on('end', () => {
-    console.log('Bot disconnect hua, reconnecting...');
+    console.log('Bot disconnect hua, 5 seconds me reconnect karega...');
     setTimeout(createBot, 5000);
   });
 
-  bot.on('error', err => console.log(err));
+  bot.on('error', (err) => {
+    console.log('Error:', err);
+  });
 }
 
 createBot();
