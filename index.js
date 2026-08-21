@@ -8,9 +8,10 @@ app.listen(process.env.PORT || 3000);
 
 function createBot() {
   const bot = mineflayer.createBot({
-    host: 'boatmc.pixelforge.gg', // Yahan apna Minecraft IP dalo
+    host: '5.83.132.171', // Yahan apna Minecraft IP dalo
     port: 26068,            // Port dalo (agar default 25565 hai toh wahi rehne do)
     username: 'AFK' // Bot ka in-game naam
+    version: '1.21.11' // Apne server ka version yahan likho
   });
 
   bot.on('spawn', () => console.log('Bot server me join ho gaya!'));
