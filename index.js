@@ -8,8 +8,8 @@ app.listen(process.env.PORT || 3000);
 
 function createBot() {
   const bot = mineflayer.createBot({
-    host: '5.83.132.171',
-    port: 26068,
+    host: '163.5.201.8',
+    port: 11507,
     username: 'AFK',
     version: '1.20.1'
   });
